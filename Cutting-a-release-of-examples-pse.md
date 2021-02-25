@@ -29,8 +29,11 @@ dnf --enablerepo=PowerTools install pandoc  # CentOS 8
 apt-get install pandoc # Ubuntu
 ```
 
+### Gurobi
+https://www.gurobi.com/downloads/gurobi-software/
+
 ### CPLEX
-TBD
+https://www.ibm.com/analytics/cplex-optimizer
 
 ### ALAMO
    - Request a [license](https://minlp.com/licenses)  (note: It's free for DOE, using your email addr)
@@ -67,6 +70,15 @@ PATH=$PATH:~/opt/alamo-linux64       # get alamo on PATH
 alamo                                # confirm that you have a proper license
 PATH=$PATH:~/opt/baron-lin64         # get baron on PATH
 ldd $(which baron)                   # confirm
+export GUROBI_HOME=~/opt/gurobi/gurobi911/linux64
+PATH=$PATH:$GUROBI_HOME/bin
+export LD_LIBRARY_PATH=$GUROBI_HOME/lib:$LD_LIBRARY_PATH
+gurobi
+```
+
+To check if pyomo finds a given solver try (replacing `ipopt` with `cplex`, `alamo`, `baron` or `gurobi`):
+```
+python -c "from pyomo.environ import *; print(SolverFactory('ipopt').available())"
 ```
 
 Get ready to build docs using 2 examples-pse workspaces: one on the release (e.g. `1.7_rel`) and one on the gh-pages branches:
