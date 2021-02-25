@@ -90,12 +90,12 @@ git clone -b gh-pages git@github.com:IDAES/examples-pse.git examples-pse-gh-page
 In the release, load requirements to build:
 ```
 cd examples-pse-rel
-pip install -r requirements-idaes.txt   # This might need to come from idaes-pse's setup.py's extras_require["dev"] list
+pip install -r requirements.txt   # This might need to come from idaes-pse's setup.py's extras_require["dev"] list
 ```
 
 Build the docs in `examples-pse-rel`
 ```
-python build.py -cdr  # this will take a while...
+python build.py -cdr  # (possibly add "-w 1" to disable parallelism)
 ```
 
 In `examples-pse-gh-pages`, copy HTML files from `examples-pse-rel` build directory into new directory named for version, e.g. "1.6.2"
