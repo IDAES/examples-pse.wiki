@@ -81,6 +81,8 @@ To check if pyomo finds a given solver try (replacing `ipopt` with `cplex`, `ala
 python -c "from pyomo.environ import *; print(SolverFactory('ipopt').available())"
 ```
 
+### Set up release workspaces
+
 Get ready to build docs using 2 examples-pse workspaces: one on the release (e.g. `1.7_rel`) and one on the gh-pages branches:
 ```
 git clone -b 1.7_rel git@github.com:IDAES/examples-pse.git examples-pse-rel
@@ -93,10 +95,20 @@ cd examples-pse-rel
 pip install -r requirements.txt   # This might need to come from idaes-pse's setup.py's extras_require["dev"] list
 ```
 
-Build the docs in `examples-pse-rel`
+### Use the `build.py` script to put notebooks in the docs
+
+Step 1: Wipe any old notebooks (`-r`) and run the notebooks (`-e`).
+This will take at least several minutes.
 ```
-python build.py -cdr  # (possibly add "-w 1" to disable parallelism)
+python build.py -re
 ```
+
+Step 2: Copy notebooks into docs tree, build the docs, and build the notebook index page
+```
+python build.py -drx
+```
+
+### Copy built docs into release directory
 
 In `examples-pse-gh-pages`, copy HTML files from `examples-pse-rel` build directory into new directory named for version, e.g. "1.6.2"
 ```
