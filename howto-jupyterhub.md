@@ -1,6 +1,6 @@
 # Using the IDAES examples with JupyterHub
 
-:warning: This functionality is unsupported and subject to change without notice :warning: 
+:warning: This functionality is currently **unsupported** and subject to change without notice :warning: 
 
 ## Using Binder configuration
 
