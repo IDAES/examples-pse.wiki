@@ -11,3 +11,4 @@
   ![image](https://user-images.githubusercontent.com/48035537/195857744-29854723-81d9-4a82-92b7-680de135aa82.png)
 
 - Save, commit, and push the changes to the `examples-pse` PR
+- :warning: **IMPORTANT** :warning: Don't forget to revert the change (i.e. ensure that `.github/workflows/main.yml` is changed back to using `idaes-pse:main`) before merging the `examples-pse` PR
